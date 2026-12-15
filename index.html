@@ -3031,15 +3031,6 @@
         padding: 8px 10px;
         font-size: 0.72rem;
       }
-
-      .btn-add:not(:disabled) {
-        font-size: 0;
-      }
-
-      .btn-add:not(:disabled)::before {
-        content: "+ Beli";
-        font-size: 0.78rem;
-      }
     }
 
     /* RESPONSIVE UNIVERSAL - UKURAN FLUID */
@@ -3114,6 +3105,60 @@
       max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
+    }
+
+    .product-card,
+    .rank-card,
+    .compact-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title,
+    .compact-card .product-title,
+    .rank-card .product-title {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.35;
+      min-height: 2.7em;
+    }
+
+    .product-footer,
+    .compact-product-footer,
+    .rank-product-footer {
+      margin-top: auto;
+    }
+
+    .compact-card .product-rating,
+    .rank-card .product-rating {
+      margin-top: auto;
+    }
+
+    .old-price,
+    .product-price,
+    .rank-product-footer strong,
+    .compact-product-footer .product-price {
+      white-space: nowrap;
+      font-size: clamp(13px, 1.2vw, 15px);
+      font-weight: 700;
+    }
+
+    .btn-add,
+    .compact-card .btn-add,
+    .rank-card .btn-add {
+      white-space: nowrap;
+      padding: 6px 10px;
+      font-size: 12px;
+      flex-shrink: 0;
+      border-radius: 8px;
     }
 
     @media (max-width: 850px) {
@@ -3196,10 +3241,6 @@
         padding-inline: 6px;
       }
 
-      .btn-add:not(:disabled)::before,
-      .compact-card .btn-add::before {
-        font-size: 0.72rem;
-      }
     }
 
     @media (min-width: 769px) and (max-width: 1024px) {
@@ -3271,6 +3312,12 @@
     }
 
     @media (max-width: 768px) {
+      .product-footer,
+      .compact-product-footer,
+      .rank-product-footer {
+        margin-top: auto;
+      }
+
       .home-banner-grid {
         display: flex !important;
         flex-direction: column !important;
@@ -3683,6 +3730,29 @@
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
         gap: 8px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-footer,
+      .compact-product-footer,
+      .rank-product-footer,
+      .compact-card > .product-body > div[style*="justify-content"],
+      .rank-card > .product-body > div[style*="justify-content"] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+      }
+
+      .product-footer .btn-add,
+      .compact-product-footer .btn-add,
+      .rank-product-footer .btn-add {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 7px 8px !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
       }
     }
   </style>
@@ -6102,7 +6172,7 @@
             <div class="product-title" onclick="openDetailModal(${p.id})">${p.name}</div>
             <div class="product-rating"><strong>⭐ 4.9</strong><span>${120 + p.id * 37} terjual</span></div>
             <div class="old-price">${formatRupiah(oldPrice)}</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:var(--primary-dark);">${formatRupiah(p.price)}</strong><button class="btn-add" onclick="addToCart(${p.id})">+ Keranjang</button></div>
+            <div class="rank-product-footer" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong style="color:var(--primary-dark);">${formatRupiah(p.price)}</strong><button class="btn-add" onclick="addToCart(${p.id})">${badge ? "+ Beli" : "+ Keranjang"}</button></div>
             ${badge ? `<div class="stock-progress"><div style="width:${25 + p.id * 4}%"></div></div><small style="color:#C2410C;font-weight:800;">Tersisa ${Math.max(5,p.stock % 10)} lagi!</small>` : ""}
           </div>
         </div>
@@ -6628,7 +6698,7 @@
             <div class="product-title" style="font-size:.9rem;" onclick="openDetailModal(${p.id})">${p.name}</div>
             <div class="product-rating"><strong>⭐ 4.9</strong><span>${120 + p.id * 37} terjual</span></div>
             ${topLabel === "-15%" ? `<span class="old-price">${formatRupiah(oldPrice)}</span>` : ""}
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div class="compact-product-footer" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <div class="product-price" style="font-size:.92rem;">${formatRupiah(p.price)}</div>
               <button class="btn-add" style="padding:7px 9px;font-size:.78rem;" onclick="addToCart(${p.id})">+ Beli</button>
             </div>

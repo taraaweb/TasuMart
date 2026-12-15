@@ -3104,6 +3104,147 @@
         flex-wrap: nowrap;
       }
     }
+
+    @media (max-width: 768px) {
+      .top-bar-inner {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: nowrap !important;
+        min-height: 44px;
+        gap: 8px;
+      }
+
+      .top-left,
+      .top-right {
+        display: flex !important;
+        align-items: center !important;
+      }
+
+      .top-left {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .top-right {
+        width: auto !important;
+        margin-left: auto;
+        justify-content: flex-end;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      .top-nav {
+        display: none !important;
+      }
+
+      #accountActions {
+        display: flex !important;
+        align-items: center;
+      }
+
+      #accountActions button {
+        max-width: 92px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .category-choice-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      .category-choice {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        min-width: 0;
+        width: 100%;
+        height: auto !important;
+        padding: 10px 4px !important;
+        gap: 0;
+        border-radius: 14px;
+      }
+
+      .category-choice-icon {
+        width: 40px !important;
+        height: 40px !important;
+        margin: 0 0 6px !important;
+        border-radius: 12px;
+        font-size: 1.35rem;
+      }
+
+      .category-choice > div:not(.category-choice-icon) {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .category-choice strong {
+        display: block;
+        width: 100%;
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.25;
+        font-weight: 600;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .category-choice span {
+        display: none !important;
+      }
+
+      .hero {
+        padding: 12px 0 10px;
+      }
+
+      .hero-carousel {
+        height: 180px;
+        min-height: auto !important;
+      }
+
+      .carousel-slide {
+        height: auto;
+        min-height: auto !important;
+        padding: 16px !important;
+      }
+
+      .carousel-slide h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.05rem, 5vw, 1.35rem);
+      }
+
+      .carousel-slide p,
+      .carousel-slide .hero-badge {
+        display: none;
+      }
+
+      .carousel-slide .btn {
+        min-height: 38px;
+        padding: 8px 12px;
+      }
+
+      .side-banners {
+        display: none !important;
+      }
+
+      .chat-fab {
+        bottom: 84px !important;
+        right: 12px !important;
+        width: 44px !important;
+        height: 44px !important;
+        z-index: 9998;
+      }
+
+      .chat-box {
+        z-index: 9999;
+        bottom: 140px;
+      }
+    }
   </style>
 </head>
 <body>

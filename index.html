@@ -651,11 +651,19 @@
       inset: 0;
       display: none;
       align-items: center;
-      padding: 42px 64px;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 56px;
       background:
         radial-gradient(circle at 82% 28%, rgba(255,255,255,.22) 0 6%, transparent 6.5%),
         radial-gradient(circle at 92% 72%, rgba(255,255,255,.12) 0 12%, transparent 12.5%),
         linear-gradient(125deg, #047857 0%, #10B981 70%, #5EEAD4 100%);
+    }
+
+    .carousel-slide > div:first-child {
+      flex: 1;
+      min-width: 0;
+      max-width: calc(100% - 230px);
     }
 
     .carousel-slide.active {
@@ -664,25 +672,122 @@
     }
 
     .carousel-slide:after {
-      content: "🛒";
-      position: absolute;
-      right: 58px;
-      bottom: 28px;
+      content: none;
+      display: none;
+    }
+
+    .carousel-slide.slide-flash {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(255,255,255,.24) 0 7%, transparent 7.5%),
+        radial-gradient(circle at 92% 76%, rgba(254,240,138,.18) 0 14%, transparent 14.5%),
+        linear-gradient(125deg, #EF4444 0%, #F97316 58%, #FACC15 100%);
+    }
+
+    .carousel-slide.slide-gajian {
+      background:
+        radial-gradient(circle at 78% 25%, rgba(255,255,255,.22) 0 8%, transparent 8.5%),
+        radial-gradient(circle at 96% 68%, rgba(196,181,253,.32) 0 18%, transparent 18.5%),
+        linear-gradient(125deg, #2563EB 0%, #4F46E5 58%, #7C3AED 100%);
+    }
+
+    .carousel-slide.slide-flash:after,
+    .carousel-slide.slide-gajian:after {
+      content: "";
+    }
+
+    .promo-visual {
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+      width: clamp(150px, 20vw, 210px);
+      height: 210px;
+      transform: rotate(1deg);
+      border-radius: 22px;
+      background: rgba(255,255,255,.94);
+      color: var(--text);
+      box-shadow: 0 18px 38px rgba(15,23,42,.22);
+      border: 5px solid rgba(255,255,255,.68);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-visual-image {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      display: block;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 8px;
+    }
+
+    .promo-visual-icon {
       width: 92px;
       height: 92px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.16);
-      border: 1px solid rgba(255,255,255,.28);
       display: grid;
       place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFF7ED, #FDE68A);
       font-size: 3.2rem;
-      transform: rotate(-7deg);
+    }
+
+    .promo-visual .old-price {
+      margin-top: 8px;
+      font-size: .78rem;
+    }
+
+    .promo-visual strong {
+      color: #DC2626;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .promo-visual-label {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      background: #FACC15;
+      color: #7C2D12;
+      border: 3px solid white;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: .72rem;
+      font-weight: 900;
+      transform: rotate(7deg);
+    }
+
+    .promo-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 12px;
+    }
+
+    .promo-badge-row span {
+      border: 1px solid rgba(255,255,255,.5);
+      background: rgba(255,255,255,.16);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: .72rem;
+      font-weight: 900;
     }
 
     .carousel-slide > div {
       position: relative;
       z-index: 2;
       max-width: calc(100% - 150px);
+    }
+
+    .carousel-slide > div:first-child {
+      flex: 1;
+      min-width: 0;
+      max-width: calc(100% - 230px);
+    }
+
+    .carousel-slide > .promo-visual {
+      max-width: 210px;
     }
 
     .carousel-slide h1 {
@@ -702,11 +807,11 @@
       top: 50%;
       z-index: 2;
       transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
+      width: 32px;
+      height: 32px;
       border: none;
       border-radius: 50%;
-      background: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.85);
       color: var(--primary-dark);
       font-weight: 900;
       cursor: pointer;
@@ -789,6 +894,66 @@
     .side-banner.promo .side-banner-badge {
       color: #C2410C;
       background: #FFF7ED;
+    }
+
+    .side-banner.original {
+      background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%);
+      box-shadow: inset 0 0 0 1px rgba(14,165,233,.12);
+    }
+
+    .side-banner.promo {
+      background: linear-gradient(135deg, #FED7AA 0%, #FB923C 52%, #F97316 100%);
+      box-shadow: inset 0 0 0 1px rgba(194,65,12,.12);
+    }
+
+    .side-banner.original strong,
+    .side-banner.original .side-banner-copy strong {
+      color: #0F172A;
+    }
+
+    .side-banner-subtext {
+      display: block;
+      color: #334155;
+    }
+
+    .side-banner.promo .side-banner-subtext {
+      color: #431407;
+    }
+
+    .side-banner-copy {
+      min-width: 0;
+    }
+
+    .side-banner-cta {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 7px;
+      background: rgba(255,255,255,.92);
+      color: #0F172A;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: .72rem;
+      font-weight: 900;
+    }
+
+    .promo-ticker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      margin: 14px 0 0;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #FFF7CC 0%, #FFEDD5 50%, #ECFDF5 100%);
+      color: #7C2D12;
+      font-family: inherit;
+      font-size: clamp(.72rem, 1.2vw, .88rem);
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      padding: 8px 12px;
     }
 
     .quick-menu-strip {
@@ -3229,7 +3394,122 @@
       }
 
       .side-banners {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: none !important;
+        gap: 8px !important;
+      }
+
+      .side-banner {
+        display: flex !important;
+        flex-direction: column;
+        align-items: flex-start;
+        min-height: 124px;
+        height: auto;
+        padding: 10px !important;
+        gap: 6px;
+        border-radius: 14px;
+      }
+
+      .side-banner-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 1.15rem;
+      }
+
+      .side-banner-badge {
+        margin-bottom: 3px;
+        padding: 2px 6px;
+        font-size: 9px;
+      }
+
+      .side-banner strong {
+        font-size: 12px;
+        line-height: 1.25;
+      }
+
+      .side-banner-copy > span:last-child {
+        display: -webkit-box;
+        font-size: 10px;
+        line-height: 1.25;
+        max-height: 2.5em;
+        overflow: hidden;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .side-banner-subtext {
+        display: -webkit-box !important;
+        color: #334155 !important;
+        font-size: 10px;
+        line-height: 1.25;
+        max-height: 2.5em;
+        overflow: hidden;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .side-banner.promo .side-banner-subtext {
+        color: #431407 !important;
+      }
+
+      .side-banner-cta {
+        margin-top: 5px;
+        font-size: 10px;
+        padding: 3px 7px;
+      }
+
+      .carousel-slide {
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 16px !important;
+      }
+
+      .carousel-slide > div {
+        max-width: 100%;
+      }
+
+      .promo-visual {
         display: none !important;
+      }
+
+      .promo-visual-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.75rem;
+      }
+
+      .promo-visual strong {
+        font-size: .82rem;
+      }
+
+      .promo-visual .old-price {
+        display: none;
+      }
+
+      .promo-visual-label {
+        top: -9px;
+        right: -5px;
+        padding: 3px 5px;
+        font-size: 8px;
+      }
+
+      .promo-badge-row {
+        max-width: 180px;
+      }
+
+      .promo-badge-row span {
+        font-size: 9px;
+        padding: 3px 6px;
+      }
+
+      .promo-ticker {
+        min-height: 40px;
+        margin-top: 10px;
+        padding: 7px 8px;
+        font-size: 10px;
+        line-height: 1.35;
       }
 
       .chat-fab {
@@ -3330,13 +3610,39 @@
               <p>Harga segar, promo rutin, dan pengiriman cepat langsung dari gerai terdekat.</p>
               <button class="btn btn-accent" onclick="navigatePage('katalog')">Belanja Sekarang →</button>
             </div>
+            <div class="promo-visual" aria-hidden="true">
+              <span class="promo-visual-label">BEST DEAL</span>
+              <img class="promo-visual-image" src="https://tse1.mm.bing.net/th?q=Minyak%20goreng%20kemasan&amp;w=300&amp;h=300&amp;c=7" alt="Minyak goreng promo" />
+              <span class="old-price">Rp 45.000</span>
+              <strong>Rp 29.900</strong>
+            </div>
           </div>
-          <div class="carousel-slide" style="background:linear-gradient(125deg,#0F766E,#10B981);">
+          <div class="carousel-slide slide-flash">
             <div>
-              <span class="hero-badge">⚡ LAYANAN CEPAT</span>
-              <h1>Kebutuhanmu bisa sampai dalam 1 jam</h1>
-              <p>Pilih Antar Ekspres atau ambil pesanan langsung di toko tanpa antre.</p>
-              <button class="btn btn-white-outline" onclick="navigatePage('katalog')">Lihat Produk</button>
+              <span class="hero-badge">⚡ FLASH DEAL HARI INI</span>
+              <h1>Promo kilat harga spesial, stok terbatas!</h1>
+              <p>Ambil harga terbaik sebelum Flash Sale berakhir.</p>
+              <button class="btn btn-accent" onclick="navigatePage('flash')">Lihat Flash Sale →</button>
+            </div>
+            <div class="promo-visual" aria-hidden="true">
+              <span class="promo-visual-label">FLASH</span>
+              <img class="promo-visual-image" src="https://tse1.mm.bing.net/th?q=Kopi%20susu%20kemasan&amp;w=300&amp;h=300&amp;c=7" alt="Produk flash sale" />
+              <span class="old-price">Rp 60.000</span>
+              <strong>Rp 30.000</strong>
+            </div>
+          </div>
+          <div class="carousel-slide slide-gajian">
+            <div>
+              <span class="hero-badge">🎁 PROMO GAJIAN</span>
+              <h1>Belanja makin hemat, voucher makin banyak</h1>
+              <p>Belanja kebutuhan bulanan sekaligus dan hemat lebih banyak.</p>
+              <button class="btn btn-accent" onclick="navigatePage('voucher')">Klaim Promo →</button>
+            </div>
+            <div class="promo-visual" aria-hidden="true">
+              <span class="promo-visual-label">VOUCHER</span>
+              <img class="promo-visual-image" src="https://tse1.mm.bing.net/th?q=Paket%20belanja%20kebutuhan%20rumah&amp;w=300&amp;h=300&amp;c=7" alt="Paket voucher belanja" />
+              <span class="old-price">Ongkir Rp 20rb</span>
+              <strong>Rp 0</strong>
             </div>
           </div>
           <button class="carousel-arrow prev" onclick="changeSlide(-1)">‹</button>
@@ -3344,19 +3650,24 @@
           <div class="carousel-dots" aria-label="Indikator banner">
             <button class="carousel-dot active" onclick="setSlide(0)" aria-label="Banner 1"></button>
             <button class="carousel-dot" onclick="setSlide(1)" aria-label="Banner 2"></button>
+            <button class="carousel-dot" onclick="setSlide(2)" aria-label="Banner 3"></button>
           </div>
         </div>
         <div class="side-banners">
           <button class="side-banner original" onclick="navigatePage('katalog')">
             <div class="side-banner-icon">🛡️</div>
-            <div><span class="side-banner-badge">100% ORI</span><strong>Produk Original &amp; Segar</strong><span>Dipilih langsung dari gerai terpercaya</span></div>
+            <div class="side-banner-copy"><span class="side-banner-badge">100% ORI</span><strong>Produk Original &amp; Segar</strong><span class="side-banner-subtext">Dipilih langsung dari gerai terpercaya</span><span class="side-banner-cta">Cek Promo ›</span></div>
           </button>
-          <button class="side-banner promo" onclick="filterPromoAndOpen()">
+          <button class="side-banner promo" onclick="navigatePage('tebus')">
             <div class="side-banner-icon">🏷️</div>
-            <div><span class="side-banner-badge">DISKON S.D. 50%</span><strong>Promo Tebus Murah</strong><span>Gratis ongkir untuk pesanan tertentu</span></div>
+            <div class="side-banner-copy"><span class="side-banner-badge">DISKON S.D. 50%</span><strong>Promo Tebus Murah</strong><span class="side-banner-subtext">Gratis ongkir untuk pesanan tertentu</span><span class="side-banner-cta">Cek Promo ›</span></div>
           </button>
         </div>
       </div>
+
+      <button type="button" class="promo-ticker" onclick="navigatePage('voucher')" aria-label="Buka voucher dan diskon">
+        🎉 KLAIM VOUCHER ONGKIR GRATIS &nbsp; • &nbsp; ⚡ FLASH SALE TIAP HARI &nbsp; • &nbsp; 🏪 BISA AMBIL DI GERAI TANPA ANTRE
+      </button>
 
       <div class="quick-menu-strip">
         <button type="button" class="quick-menu-item" onclick="navigatePage('pulsa')"><span class="quick-menu-icon">📱</span>Pulsa &amp; Data</button>
